@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SpendWise - Smart financial tracking and intentional wealth building.">
+    <title>SpendWise</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="animate.min.css">
+    <style>
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                font-family: 'DM Sans', sans-serif;
+                background: #F8FAFC;
+                color: #1E293B;
+                margin: 0;
+                padding-bottom: 60px;
+            }
+            /* NAVBAR DESIGN */
+            .navbar-custom {
+                background: linear-gradient(135deg, #0F172A, #064E3B);
+                padding: 15px 30px;
+            }
+            .navbar-brand-text {
+                font-family: 'Syne', sans-serif;
+                font-weight: 800;
+                font-size: 22px;
+                color: #FFFFFF;
+                text-decoration: none;
+            }
+            .nav-link-custom {
+                color: #E2E8F0;
+                text-decoration: none;
+                margin-left: 20px;
+                font-weight: 500;
+                font-size: 14px;
+                transition: all 0.3s ease;
+            }
+            .nav-link-custom:hover, .nav-link-custom.active {
+                color: #34D399;
+            }
+            /* MAIN LAYOUT HEADER */
+            .welcome-header {
+                background: #FFFFFF;
+                border-bottom: 1px solid #E2E8F0;
+                padding: 40px 30px;
+                margin-bottom: 30px;
+            }
+            .welcome-title {
+                font-family: 'Syne', sans-serif;
+                font-weight: 700;
+                color: #0F172A;
+            }
+            /* FINANCIAL OVERVIEW CARDS */
+            .card-stat {
+                background: #FFFFFF;
+                border: 1px solid #EDE9E0;
+                border-radius: 12px;
+                padding: 24px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+                margin-bottom: 20px;
+            }
+            .card-label {
+                font-size: 12px;
+                color: #64748B;
+                text-transform: uppercase;
+                font-weight: 700;
+                letter-spacing: 1px;
+            }
+            .card-amount {
+                font-family: 'Syne', sans-serif;
+                font-size: 28px;
+                font-weight: 800;
+                color: #0F172A;
+                margin: 8px 0;
+            }
+            .card-amount.green-text {
+                color: #064E3B;
+            }
+            .card-footer-text {
+                font-size: 13px;
+                color: #64748B;
+            }
+            .btn-action {
+                background: #064E3B;
+                color: #FFFFFF;
+                border: none;
+                padding: 10px 18px;
+                font-size: 13px;
+                font-weight: 700;
+                border-radius: 6px;
+                text-decoration: none;
+                display: inline-block;
+                transition: all 0.3s ease;
+            }
+            .btn-action:hover {
+                background: #0F172A;
+                color: #FFFFFF;
+            }
+        </style>
+ </head>
+ <body>
+        <nav class="navbar navbar-expand-lg navbar-custom">
+            <div class="container-fluid">
+                <a class="navbar-brand-text" href="dashboard.html">💰 SpendWise</a>
+                <div>
+                    <a class="nav-link-custom active" href="mydashboard.html">Dashboard</a>
+                    <a class="nav-link-custom" href="goals.html">Savings Goals</a>
+                    <a class="nav-link-custom" href="budgets.html">Budgets</a>
+                    <a class="nav-link-custom" href="expenses.html">Expenses</a>
+                    <a class="nav-link-custom text-danger" href="#" id="btn-logout">Logout 🚪</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="welcome-header">
+            <div class="container">
+                <h1 class="welcome-title">Welcome Back, Student! 👋</h1>
+                <p class="text-muted m-0">Here is a snapshot summary of your financial metrics mapped to your student profile accounts.</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                
+                <div class="col-md-4">
+                    <div class="card-stat">
+                        <div class="card-label">Total Monthly Expenses</div>
+                        <div class="card-amount">₦45,200</div>
+                        <p class="card-footer-text mb-3">Calculated against logged miscellaneous transactions.</p>
+                        <a href="expenses.html" class="btn-action">Log Expense</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card-stat">
+                        <div class="card-label">Active Wallet Budgets</div>
+                        <div class="card-amount">₦120,000</div>
+                        <p class="card-footer-text mb-3">Set control limits for food, books, and upkeep limits.</p>
+                        <a href="budgets.html" class="btn-action">Manage Budgets</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card-stat">
+                        <div class="card-label">Total Cash Saved</div>
+                        <div class="card-amount green-text">₦87,500</div>
+                        <p class="card-footer-text mb-3">Monitored progress toward key hardware milestones.</p>
+                        <a href="goals.html" class="btn-action">View Savings</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="p-4 bg-white rounded-3 border border-light shadow-sm">
+                        <h3 class="mb-4" style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 20px;">Get Started with SpendWise</h3>
+                        <p class="text-muted font-size: 14px;">Welcome to your financial control center. Use the menu links at the top of the page to easily navigate between your budgets, expenses, and milestones.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="jquery-4.0.0.min.js"></script>
+        <script>
+            $(document).ready(function() {
+                
+                console.log("SpendWise System Framework Online.");
+
+                $(document).on('click', '#btn-logout', function(event) {
+                event.preventDefault();
+                window.location.href = "index.html";
+                });
+            });
+    
+    </script>
+</body>
+</html>

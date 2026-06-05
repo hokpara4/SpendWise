@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise | Expenses</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="animate.min.css">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #F8FAFC;
+            color: #1E293B;
+            margin: 0;
+            padding-bottom: 60px;
+        }
+        .navbar-custom {
+            background: linear-gradient(135deg, #0F172A, #064E3B);
+            padding: 15px 30px;
+        }
+        .navbar-brand-text {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 22px;
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+        .nav-link-custom {
+            color: #E2E8F0;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .nav-link-custom:hover, .nav-link-custom.active {
+            color: #34D399;
+        }
+        .page-header {
+            background: #FFFFFF;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 40px 30px;
+            margin-bottom: 30px;
+        }
+        .page-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+        }
+        .content-card {
+            background: #FFFFFF;
+            border: 1px solid #EDE9E0;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            margin-bottom: 30px;
+        }
+        .card-title-text {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        label {
+            font-size: 12px;
+            color: #7C7267;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .form-control-custom {
+            width: 100%;
+            padding: 12px;
+            background: #FAF8F5;
+            border: 1px solid #DCD6CA;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 15px;
+            outline: none;
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #2C2520, #064E3B);
+            color: #FFFFFF;
+            border: none;
+            padding: 12px 20px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-fluid">
+            <a class="navbar-brand-text" href="mydashboard.html">💰 SpendWise</a>
+            <div>
+                <a class="nav-link-custom" href="mydashboard.html">Dashboard</a>
+                <a class="nav-link-custom" href="goals.html">Savings Goals</a>
+                <a class="nav-link-custom" href="budgets.html">Budgets</a>
+                <a class="nav-link-custom active" href="expenses.html">Expenses</a>
+                 <a class="nav-link-custom text-danger" href="#" id="btn-logout">Logout 🚪</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1 class="page-title">💸 Expense Logs</h1>
+            <p class="text-muted m-0">Record transactional cost entries mapping to your `expenses` structure format.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            
+            <div class="col-md-4">
+                <div class="content-card">
+                    <div class="card-title-text">Log Daily Expense</div>
+                    <form id="expense-form">
+                        <label>Expense Note (Description)</label>
+                        <input type="text" id="expense-note" class="form-control-custom" placeholder="e.g., Bought Assignment Textbook" required>
+
+                        <label>Category Reference</label>
+                        <select id="expense-category" class="form-control-custom" required>
+                            <option value="Food & Upkeep">🍔 Food & Upkeep</option>
+                            <option value="Books & Stationeries">📚 Books & Stationeries</option>
+                            <option value="Transport">🚌 Transport</option>
+                            <option value="Entertainment">🎬 Entertainment</option>
+                        </select>
+
+                        <label>Amount Spent (₦)</label>
+                        <input type="number" id="expense-amount" class="form-control-custom" placeholder="e.g., 4500" required>
+
+                        <label>Date Expended</label>
+                        <input type="date" id="expense-date" class="form-control-custom" required>
+
+                        <button type="submit" class="btn-submit">Add Expense Row</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="content-card">
+                    <div class="card-title-text">Transaction History Ledger</div>
+                    <div class="table-responsive">
+                        <table class="table align-middle" id="expense-table">
+                            <thead>
+                                <tr style="color: #7C7267; font-size: 13px;">
+                                    <th>Description Note</th>
+                                    <th>Category Linked</th>
+                                    <th>Cost Amount</th>
+                                    <th>Date Logged</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Campus Shuttle Card</td>
+                                    <td>🚌 Transport</td>
+                                    <td>₦3,500</td>
+                                    <td>2026-05-10</td>
+                                </tr>
+                                <tr>
+                                    <td>Lunch at Cafeteria</td>
+                                    <td>🍔 Food & Upkeep</td>
+                                    <td>₦1,200</td>
+                                    <td>2026-05-14</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="jquery-4.0.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            
+            $('#expense-form').submit(function(event) {
+                event.preventDefault();
+
+                var note = $('#expense-note').val();
+                var category = $('#expense-category').val();
+                var amount = $('#expense-amount').val();
+                var date = $('#expense-date').val();
+
+                var newRow = `<tr>
+                    <td>${note}</td>
+                    <td>${category}</td>
+                    <td>₦${amount}</td>
+                    <td>${date}</td>
+                </tr>`;
+
+                $('#expense-table tbody').append(newRow);
+                this.reset();
+            });
+
+            $(document).on('click', '#btn-logout', function(event) {
+                event.preventDefault();
+                window.location.href = "index.html";
+            });
+
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise | Savings Goals</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="animate.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #F8FAFC;
+            color: #1E293B;
+            margin: 0;
+            padding-bottom: 60px;
+        }
+        .navbar-custom {
+            background: linear-gradient(135deg, #0F172A, #064E3B);
+            padding: 15px 30px;
+        }
+        .navbar-brand-text {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 22px;
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+        .nav-link-custom {
+            color: #E2E8F0;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        .nav-link-custom:hover, .nav-link-custom.active {
+            color: #34D399;
+        }
+        .page-header {
+            background: #FFFFFF;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 40px 30px;
+            margin-bottom: 30px;
+        }
+        .page-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            color: #0F172A;
+        }
+        .content-card {
+            background: #FFFFFF;
+            border: 1px solid #EDE9E0;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            margin-bottom: 30px;
+        }
+        .card-title-text {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: #2C2520;
+            margin-bottom: 20px;
+        }
+        label {
+            font-size: 12px;
+            color: #7C7267;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .form-control-custom {
+            width: 100%;
+            padding: 12px;
+            background: #FAF8F5;
+            border: 1px solid #DCD6CA;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            color: #2C2520;
+            margin-bottom: 15px;
+        }
+        .form-control-custom:focus {
+            border-color: #064E3B;
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #2C2520, #064E3B);
+            color: #FFFFFF;
+            border: none;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+        .status-badge {
+            background: rgba(6, 78, 59, 0.1);
+            color: #064E3B;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-fluid">
+            <a class="navbar-brand-text" href="mydashboard.html">💰 SpendWise</a>
+            <div>
+                <a class="nav-link-custom" href="mydashboard.html">Dashboard</a>
+                <a class="nav-link-custom active" href="goals.html">Savings Goals</a>
+                <a class="nav-link-custom" href="budgets.html">Budgets</a>
+                <a class="nav-link-custom" href="expenses.html">Expenses</a>
+                <a class="nav-link-custom text-danger" href="#" id="btn-logout">Logout 🚪</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1 class="page-title">🎯 Savings Goals</h1>
+            <p class="text-muted m-0">Set up targets and track payments matching your `savings_goal` database architecture.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            
+            <div class="col-md-4">
+                <div class="content-card">
+                    <div class="card-title-text">Create New Goal</div>
+                    <form id="goal-form">
+                        <label>Goal Name</label>
+                        <input type="text" id="goal-name" class="form-control-custom" placeholder="e.g., New Laptop" required>
+
+                        <label>Target Amount (₦)</label>
+                        <input type="number" id="target-amount" class="form-control-custom" placeholder="e.g., 150000" required>
+
+                        <label>Target Date</label>
+                        <input type="date" id="target-date" class="form-control-custom" required>
+
+                        <button type="submit" class="btn-submit">Save Goal Structure</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="content-card">
+                    <div class="card-title-text">Active Savings Tracking</div>
+                    <div class="table-responsive">
+                        <table class="table align-middle" id="goals-table">
+                            <thead>
+                                <tr style="color: #7C7267; font-size: 13px;">
+                                    <th>Goal Name</th>
+                                    <th>Target Amount</th>
+                                    <th>Target Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Laptop Upgrade</strong></td>
+                                    <td>₦150,000</td>
+                                    <td>2026-12-01</td>
+                                    <td><span class="status-badge">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Textbooks Semester 1</strong></td>
+                                    <td>₦25,000</td>
+                                    <td>2026-07-15</td>
+                                    <td><span class="status-badge">Active</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="jquery-4.0.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            
+            $('#goal-form').submit(function(event) {
+                event.preventDefault();
+
+                var name = $('#goal-name').val();
+                var amount = $('#target-amount').val();
+                var date = $('#target-date').val();
+
+                var row = `<tr>
+                    <td><strong>${name}</strong></td>
+                    <td>₦${amount}</td>
+                    <td>${date}</td>
+                    <td><span class="status-badge">Active</span></td>
+                </tr>`;
+
+                $('#goals-table tbody').append(row);
+                    this.reset(); 
+            });
+
+            $(document).on('click', '#btn-logout', function(event) {
+                event.preventDefault();
+                window.location.href = "index.html";
+            });
+
+        });
+    </script>
+</body>
+</html>
